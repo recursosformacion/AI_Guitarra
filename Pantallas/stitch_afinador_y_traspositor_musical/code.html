@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Virtuoso Tuner - Score Reader</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#fabd00",
+                    "primary": "#9ecaff",
+                    "tertiary-fixed-dim": "#fabd00",
+                    "secondary-container": "#05e777",
+                    "surface-tint": "#9ecaff",
+                    "on-secondary-container": "#00622e",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-highest": "#353534",
+                    "primary-container": "#2196f3",
+                    "on-primary-container": "#002c4f",
+                    "inverse-on-surface": "#313030",
+                    "background": "#131313",
+                    "secondary-fixed": "#62ff96",
+                    "surface-variant": "#353534",
+                    "surface-bright": "#393939",
+                    "on-tertiary-container": "#392900",
+                    "on-background": "#e5e2e1",
+                    "inverse-surface": "#e5e2e1",
+                    "on-error": "#690005",
+                    "on-secondary": "#003918",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary-fixed-variant": "#005226",
+                    "on-tertiary-fixed": "#261a00",
+                    "secondary": "#7dffa2",
+                    "on-tertiary": "#3f2e00",
+                    "surface": "#131313",
+                    "secondary-fixed-dim": "#00e475",
+                    "on-surface": "#e5e2e1",
+                    "surface-container-low": "#1c1b1b",
+                    "tertiary-fixed": "#ffdf9e",
+                    "surface-dim": "#131313",
+                    "outline-variant": "#404752",
+                    "primary-fixed-dim": "#9ecaff",
+                    "tertiary-container": "#b98b00",
+                    "outline": "#89919d",
+                    "on-primary-fixed": "#001d36",
+                    "primary-fixed": "#d1e4ff",
+                    "on-primary-fixed-variant": "#00497d",
+                    "error-container": "#93000a",
+                    "on-primary": "#003258",
+                    "inverse-primary": "#0061a4",
+                    "surface-container": "#201f1f",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-fixed-variant": "#5b4300",
+                    "on-secondary-fixed": "#00210b",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#bfc7d4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-page": "20px",
+                    "gutter": "12px",
+                    "base-unit": "4px",
+                    "touch-target-min": "44px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "display-note": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "button-text": ["Inter"],
+                    "label-mono": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-note": ["84px", {"lineHeight": "84px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "button-text": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(30, 30, 30, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-measure-glow {
+            box-shadow: 0 0 15px rgba(158, 202, 255, 0.3);
+        }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #353534; border-radius: 10px; }
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #353534;
+            height: 4px;
+            border-radius: 2px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            background: #9ecaff;
+            border-radius: 50%;
+            margin-top: -6px;
+            box-shadow: 0 0 8px rgba(158, 202, 255, 0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary/30 min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-margin-page h-touch-target-min backdrop-blur-xl bg-background/80 border-b border-white/10 shadow-sm">
+<button class="material-symbols-outlined text-on-surface-variant active:scale-95 duration-150" data-icon="menu">menu</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary tracking-tight">Virtuoso Tuner</h1>
+<button class="material-symbols-outlined text-on-surface-variant active:scale-95 duration-150" data-icon="settings">settings</button>
+</header>
+<main class="pt-16 px-4 max-w-5xl mx-auto space-y-6">
+<!-- File Picker Actions -->
+<section class="flex flex-wrap gap-3 py-4">
+<button class="glass-panel flex items-center gap-2 px-4 py-2 rounded-xl text-button-text font-button-text text-on-surface hover:bg-surface-variant/40 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary" data-icon="upload_file">upload_file</span>
+                Local Storage
+            </button>
+<button class="glass-panel flex items-center gap-2 px-4 py-2 rounded-xl text-button-text font-button-text text-on-surface hover:bg-surface-variant/40 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary" data-icon="cloud_download">cloud_download</span>
+                Google Drive
+            </button>
+<div class="ml-auto flex items-center gap-2 glass-panel px-3 py-1.5 rounded-lg border border-white/5">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="music_note">music_note</span>
+<span class="text-label-mono font-label-mono text-on-surface-variant">Requiem_Lacrimosa.mxml</span>
+</div>
+</section>
+<!-- Score Reader Area -->
+<div class="relative w-full aspect-[3/4] md:aspect-[4/3] glass-panel rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+<!-- Score Header -->
+<div class="px-6 py-4 flex justify-between items-center bg-black/20">
+<div>
+<h2 class="font-headline-lg-mobile text-on-surface">Lacrimosa</h2>
+<p class="text-label-mono font-label-mono text-primary/70">W.A. Mozart - Requiem in D minor</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg hover:bg-white/5 transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="zoom_in">zoom_in</span></button>
+<button class="p-2 rounded-lg hover:bg-white/5 transition-colors"><span class="material-symbols-outlined text-on-surface-variant" data-icon="fullscreen">fullscreen</span></button>
+</div>
+</div>
+<!-- The Score Canvas (Placeholder) -->
+<div class="flex-1 relative overflow-auto p-8 bg-white/5 flex flex-col items-center">
+<div class="relative w-full max-w-3xl">
+<!-- Semi-transparent colored bar representing current measure -->
+<div class="absolute top-0 left-[20%] w-[12%] h-full bg-primary/20 border-x border-primary/40 active-measure-glow transition-all duration-300 pointer-events-none z-10" id="measure-cursor"></div>
+<!-- Sheet Music Image -->
+<img alt="Sheet music notation" class="w-full h-auto opacity-90 mix-blend-screen invert rounded-sm grayscale" data-alt="A high-fidelity digital rendering of complex orchestral sheet music with multiple staves including soprano, alto, tenor, and bass parts. The music notation is crisp and black against a slightly aged parchment-colored background. The scene is framed within a minimalist dark-mode software interface with glowing primary blue accents highlighting specific musical phrases. The lighting is focused and clean, emphasizing technical precision and professional musical study." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChSOkHO-FJTH_l3dffdjW45fRS5ZAYV5SppFqtG5FASdyhnszSaKKK6VCJXDC3bd4s2_KB7pr5xLrTMWIKFg-WoVIGNwPh0DgUm-Cc9HV5OI_U14fmu-kdOwJYU1pqZZrt_7OArZDCsx_sMphRUvBRBCUohr6XtP6Uzxr9EvtwSl8SG52JrCEYh6m02jDTAfQ6ygMtQ-TijSW5zgGnwqZ3ZyZCOxboeWVQRnFOAGCiGjnhO5EuuFMoaGEyWViTP7taUUK6yYwDlFI"/>
+<!-- Second Page Mockup -->
+<img alt="Sheet music notation page two" class="w-full h-auto mt-8 opacity-90 mix-blend-screen invert rounded-sm grayscale" data-alt="A second page of choral musical scores with intricate dynamic markings and Italian tempo directions in elegant serif typography. The staves are perfectly aligned and clean, appearing in a dark-mode optimized view where white lines sit on a deep obsidian background. Subtle electric blue glows suggest an interactive digital environment for professional conductors. The overall atmosphere is focused, sophisticated, and geared towards high-performance studio environments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFC_XReiyfYYuZ6IqSGrfsrl1yyhpSJngRxulfgUvtscSoPN2OsG3dTMLzWWy4ag1t4pHRLnqpzMBs-ZnoSIKPfZiZcqoRo7KhYPk2iLycvAwMPNZxlQ8nlQZ4HKWWe5CxLo0jDnhAfs1gRIkwSF8oMDLCWPNakeTZzPAmoW2Djz03ijPu4K0em4gACzbm1MOx1Q2geSlfIOvTYc5f6UDYyStSLnagLXm4m3hrYMVuwDnFkzmrPuAWhqZW8BW3X16ZRyf7BkoezFE"/>
+</div>
+</div>
+</div>
+<!-- Voice Selection Chips (SATB) -->
+<section class="space-y-3">
+<h3 class="text-label-mono font-label-mono text-on-surface-variant uppercase tracking-widest px-1">Solo/Highlight Voices</h3>
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-2 rounded-full border border-primary/30 text-primary font-bold transition-all hover:bg-primary/10 active:scale-95 voice-chip" data-voice="S" onclick="toggleVoice(this)">S</button>
+<button class="px-6 py-2 rounded-full border border-white/10 text-on-surface-variant font-bold transition-all hover:bg-white/5 active:scale-95 voice-chip" data-voice="A" onclick="toggleVoice(this)">A</button>
+<button class="px-6 py-2 rounded-full border border-white/10 text-on-surface-variant font-bold transition-all hover:bg-white/5 active:scale-95 voice-chip" data-voice="T" onclick="toggleVoice(this)">T</button>
+<button class="px-6 py-2 rounded-full border border-white/10 text-on-surface-variant font-bold transition-all hover:bg-white/5 active:scale-95 voice-chip" data-voice="B" onclick="toggleVoice(this)">B</button>
+<div class="h-8 w-px bg-white/10 mx-2"></div>
+<button class="px-4 py-2 rounded-full bg-white/5 text-label-mono font-label-mono text-on-surface-variant hover:bg-white/10 transition-all">Solo All</button>
+</div>
+</section>
+<!-- Technical Metadata Bento -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-12">
+<div class="glass-panel p-4 rounded-2xl flex flex-col justify-between aspect-video md:aspect-auto">
+<span class="text-label-mono font-label-mono text-primary/80">Key Signature</span>
+<div class="text-headline-lg font-headline-lg text-on-surface">D Minor</div>
+<span class="text-xs text-on-surface-variant">Relative: F Major</span>
+</div>
+<div class="glass-panel p-4 rounded-2xl flex flex-col justify-between aspect-video md:aspect-auto">
+<span class="text-label-mono font-label-mono text-primary/80">Time Signature</span>
+<div class="text-headline-lg font-headline-lg text-on-surface">12 / 8</div>
+<span class="text-xs text-on-surface-variant">Compound Quadruple</span>
+</div>
+<div class="glass-panel p-4 rounded-2xl flex flex-col justify-between aspect-video md:aspect-auto">
+<span class="text-label-mono font-label-mono text-primary/80">Measure</span>
+<div class="text-headline-lg font-headline-lg text-on-surface" id="measure-count">14 / 42</div>
+<div class="w-full bg-white/5 h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full w-1/3"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Playback Control Bar (Bottom Fix) -->
+<footer class="fixed bottom-0 left-0 w-full z-50 flex flex-col px-4 pb-4 pt-2 backdrop-blur-20 bg-surface-container-lowest/90 border-t border-white/5 shadow-[0_-4px_20px_rgba(158,202,255,0.1)] rounded-t-full">
+<!-- Progress / Playback Wrapper -->
+<div class="max-w-4xl mx-auto w-full flex flex-col items-center gap-2">
+<!-- Tempo Slider -->
+<div class="w-full flex items-center gap-4 px-8 pt-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="speed">speed</span>
+<input class="flex-1 cursor-pointer" max="220" min="40" type="range" value="84"/>
+<span class="text-label-mono font-label-mono text-primary min-w-[40px]">84 BPM</span>
+</div>
+<!-- Controls -->
+<div class="flex justify-around items-center w-full max-w-sm pb-2">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors active:scale-90" data-icon="skip_previous">skip_previous</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors active:scale-90" data-icon="stop">stop</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full w-14 h-14 shadow-lg active:scale-95 duration-150 transition-all" id="play-btn" onclick="togglePlay()">
+<span class="material-symbols-outlined text-3xl" data-icon="play_arrow" data-weight="fill" id="play-icon" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors active:scale-90" data-icon="pause">pause</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors active:scale-90" data-icon="skip_next">skip_next</button>
+</div>
+<!-- Desktop Bottom Nav Links (Mirrored for Consistency) -->
+<nav class="hidden md:flex gap-8 pb-1">
+<a class="text-label-mono font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="#">Tuner</a>
+<a class="text-label-mono font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="#">Pitch Pipe</a>
+<a class="text-label-mono font-label-mono text-primary" href="#">Scores</a>
+<a class="text-label-mono font-label-mono text-on-surface-variant hover:text-primary transition-colors" href="#">Metronome</a>
+</nav>
+<!-- Mobile Bottom Nav -->
+<div class="md:hidden flex justify-around w-full mt-2">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+<span class="font-label-mono text-[10px]">Tuner</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="graphic_eq">graphic_eq</span>
+<span class="font-label-mono text-[10px]">Pitch Pipe</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+<span class="font-label-mono text-[10px]">Scores</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="metronome">metro</span>
+<span class="font-label-mono text-[10px]">Metro</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        let isPlaying = false;
+        let measureInterval;
+        let currentPos = 20;
+
+        function togglePlay() {
+            const btn = document.getElementById('play-btn');
+            const icon = document.getElementById('play-icon');
+            const cursor = document.getElementById('measure-cursor');
+            const counter = document.getElementById('measure-count');
+            
+            isPlaying = !isPlaying;
+            
+            if(isPlaying) {
+                icon.textContent = 'pause';
+                btn.classList.add('bg-secondary-container', 'text-on-secondary-container');
+                btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+                
+                measureInterval = setInterval(() => {
+                    currentPos += 2;
+                    if(currentPos > 85) currentPos = 10;
+                    cursor.style.left = currentPos + '%';
+                    
+                    const mNum = Math.floor((currentPos / 100) * 42) + 1;
+                    counter.textContent = `${mNum} / 42`;
+                }, 1000);
+            } else {
+                icon.textContent = 'play_arrow';
+                btn.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+                btn.classList.add('bg-primary-container', 'text-on-primary-container');
+                clearInterval(measureInterval);
+            }
+        }
+
+        function toggleVoice(btn) {
+            const isActive = btn.classList.contains('border-primary/30');
+            
+            if (isActive) {
+                btn.classList.remove('border-primary/30', 'text-primary', 'bg-primary/10');
+                btn.classList.add('border-white/10', 'text-on-surface-variant');
+            } else {
+                btn.classList.add('border-primary/30', 'text-primary', 'bg-primary/10');
+                btn.classList.remove('border-white/10', 'text-on-surface-variant');
+            }
+        }
+
+        // Pulse effect for active measure
+        setInterval(() => {
+            const cursor = document.getElementById('measure-cursor');
+            if(isPlaying) {
+                cursor.style.opacity = cursor.style.opacity === '0.6' ? '0.3' : '0.6';
+            }
+        }, 800);
+    </script>
+</body></html>

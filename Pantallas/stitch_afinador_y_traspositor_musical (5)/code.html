@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ca"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .m3-surface {
+            background-color: #1c1b1b; /* surface-container-low */
+            border-radius: 28px; /* Material 3 extra large corners */
+        }
+        .m3-card {
+            background-color: #201f1f; /* surface-container */
+            border-radius: 12px; /* Material 3 medium corners */
+        }
+        .tuner-glow {
+            box-shadow: 0 0 20px rgba(33, 150, 243, 0.1);
+        }
+        @keyframes sweep {
+            0% { transform: rotate(-45deg); }
+            50% { transform: rotate(5deg); }
+            100% { transform: rotate(-45deg); }
+        }
+        .needle-animate {
+            animation: sweep 4s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        .mask-fade-edges {
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        }
+        /* Custom scrollbar to match M3 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#201f1f",
+                        "on-secondary-fixed": "#00210b",
+                        "on-secondary-fixed-variant": "#005226",
+                        "surface-variant": "#353534",
+                        "on-tertiary-container": "#392900",
+                        "primary-container": "#2196f3",
+                        "on-error": "#690005",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed-dim": "#00e475",
+                        "on-secondary": "#003918",
+                        "primary": "#9ecaff",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-bright": "#393939",
+                        "surface": "#131313",
+                        "outline-variant": "#404752",
+                        "secondary-container": "#05e777",
+                        "on-background": "#e5e2e1",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#5b4300",
+                        "surface-dim": "#131313",
+                        "on-primary-container": "#002c4f",
+                        "secondary-fixed": "#62ff96",
+                        "surface-tint": "#9ecaff",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#d1e4ff",
+                        "primary-fixed-dim": "#9ecaff",
+                        "on-primary-fixed-variant": "#00497d",
+                        "secondary": "#7dffa2",
+                        "tertiary-container": "#b98b00",
+                        "background": "#131313",
+                        "on-primary": "#003258",
+                        "on-tertiary": "#3f2e00",
+                        "inverse-on-surface": "#313030",
+                        "outline": "#89919d",
+                        "on-tertiary-fixed": "#261a00",
+                        "on-primary-fixed": "#001d36",
+                        "inverse-primary": "#0061a4",
+                        "tertiary-fixed": "#ffdf9e",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-lowest": "#0e0e0e",
+                        "error": "#ffb4ab",
+                        "tertiary": "#fabd00",
+                        "on-surface-variant": "#bfc7d4",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed-dim": "#fabd00",
+                        "on-secondary-container": "#00622e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base-unit": "4px",
+                        "margin-page": "16px",
+                        "gutter": "16px",
+                        "touch-target-min": "48px"
+                    },
+                    "fontFamily": {
+                        "button-text": ["Inter"],
+                        "label-mono": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "display-note": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "button-text": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                        "label-mono": ["11px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                        "display-note": ["84px", {"lineHeight": "84px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen selection:bg-primary/30">
+<!-- Android System Bar -->
+<div class="fixed top-0 w-full h-8 px-4 flex items-center justify-between text-[12px] font-medium z-[60] bg-surface">
+<div class="flex items-center gap-2">
+<span class="text-on-surface/80">9:41</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined !text-[16px]">network_cell</span>
+<span class="material-symbols-outlined !text-[16px]">wifi</span>
+<span class="material-symbols-outlined !text-[16px]">battery_full</span>
+</div>
+</div>
+<!-- Status Sub-bar -->
+<div class="fixed top-8 w-full h-8 px-4 flex items-center justify-between text-[10px] font-label-mono z-[60] bg-surface border-b border-white/5">
+<div class="flex items-center gap-2">
+<span class="text-secondary-fixed">CONNECTAT: BT_PEDAL_X1</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined !text-[12px]">speed</span>
+<span>LATÈNCIA: 2ms</span>
+</div>
+<div class="flex items-center gap-1">
+<span>84%</span>
+</div>
+</div>
+</div>
+<!-- Top App Bar (M3 Center-aligned variant) -->
+<header class="fixed top-16 w-full z-50 bg-surface flex items-center px-4 h-16">
+<button class="material-symbols-outlined text-on-surface p-2 rounded-full hover:bg-white/5 active:bg-white/10 transition-colors">menu</button>
+<h1 class="flex-1 text-center font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Afinador Virtuós - Inici</h1>
+<button class="material-symbols-outlined text-on-surface p-2 rounded-full hover:bg-white/5 active:bg-white/10 transition-colors">settings</button>
+</header>
+<!-- Main Content Area -->
+<main class="pt-36 pb-24 px-margin-page space-y-gutter">
+<!-- Guitar Tuner Card -->
+<section class="m3-surface p-6 tuner-glow relative overflow-hidden flex flex-col items-center">
+<div class="w-full flex items-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed shadow-[0_0_8px_rgba(98,255,150,0.6)]"></span>
+<span class="font-label-mono text-label-mono text-secondary-fixed uppercase">ENTRADA EN VIU</span>
+</div>
+<!-- Pitch Visualizer -->
+<div class="w-full flex flex-col items-center justify-center py-4">
+<div class="relative flex items-center justify-center mb-2">
+<span class="font-display-note text-display-note text-primary">Mi</span>
+<span class="font-headline-lg text-headline-lg text-primary absolute -right-6 top-0">2</span>
+</div>
+<!-- Needle Gauge (M3 visual style) -->
+<div class="relative w-full h-28 mt-4 overflow-hidden">
+<div class="absolute inset-x-0 bottom-0 h-[2px] bg-outline-variant/30"></div>
+<!-- Ticks -->
+<div class="absolute inset-x-0 bottom-0 flex justify-between px-2 pb-1">
+<div class="h-4 w-[1px] bg-outline"></div>
+<div class="h-2 w-[1px] bg-outline/50"></div>
+<div class="h-4 w-[1px] bg-outline"></div>
+<div class="h-2 w-[1px] bg-outline/50"></div>
+<div class="h-8 w-[2px] bg-secondary-fixed"></div>
+<div class="h-2 w-[1px] bg-outline/50"></div>
+<div class="h-4 w-[1px] bg-outline"></div>
+<div class="h-2 w-[1px] bg-outline/50"></div>
+<div class="h-4 w-[1px] bg-outline"></div>
+</div>
+<!-- The Needle -->
+<div class="absolute left-1/2 bottom-0 w-[2px] h-20 bg-primary needle-animate" style="box-shadow: 0 0 10px rgba(158, 202, 255, 0.8);">
+<div class="absolute -top-1 -left-1 w-2.5 h-2.5 bg-primary rounded-full"></div>
+</div>
+</div>
+<div class="flex justify-between w-full font-label-mono text-label-mono text-outline mt-4 px-2">
+<span>-50c</span>
+<span class="text-secondary-fixed uppercase tracking-widest font-bold">AFINAT</span>
+<span>+50c</span>
+</div>
+</div>
+<!-- Controls Grid -->
+<div class="w-full grid grid-cols-3 gap-3 pt-6">
+<button class="bg-surface-container-high rounded-xl py-3 flex flex-col items-center active:scale-95 transition-transform">
+<span class="font-label-mono text-[10px] text-outline uppercase">Hz</span>
+<span class="font-button-text text-button-text">82.41</span>
+</button>
+<button class="bg-surface-container-high rounded-xl py-3 flex flex-col items-center active:scale-95 transition-transform">
+<span class="font-label-mono text-[10px] text-outline uppercase">Ref</span>
+<span class="font-button-text text-button-text">440Hz</span>
+</button>
+<button class="bg-surface-container-high rounded-xl py-3 flex flex-col items-center active:scale-95 transition-transform">
+<span class="font-label-mono text-[10px] text-outline uppercase">Mode</span>
+<span class="font-button-text text-button-text">GUITARRA</span>
+</button>
+</div>
+</section>
+<!-- Transposition Ruler Card -->
+<section class="m3-surface overflow-hidden">
+<div class="p-6">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary">straighten</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile">Regla de Trasposició</h2>
+</div>
+<span class="font-label-mono text-label-mono text-outline uppercase px-2 py-1 bg-surface-container-highest rounded">CEJILLA: 0</span>
+</div>
+<!-- Scrolling Ruler -->
+<div class="relative flex items-center h-20 bg-surface-container-lowest/50 rounded-xl overflow-x-auto no-scrollbar mask-fade-edges">
+<div class="flex items-end gap-0 px-[50%] min-w-max h-full pb-4">
+<div class="flex items-end px-4 group cursor-pointer">
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-mono text-label-mono text-outline">Do</span>
+<div class="h-6 w-[1px] bg-outline"></div>
+</div>
+</div>
+<div class="flex items-end px-4 group cursor-pointer">
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-mono text-label-mono text-outline">Do#</span>
+<div class="h-4 w-[1px] bg-outline/50"></div>
+</div>
+</div>
+<div class="flex items-end px-4 group cursor-pointer">
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-mono text-label-mono text-outline">Re</span>
+<div class="h-6 w-[1px] bg-outline"></div>
+</div>
+</div>
+<div class="flex items-end px-4 group cursor-pointer relative">
+<div class="absolute inset-0 bg-primary/20 rounded-full blur-xl"></div>
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-mono text-label-mono text-primary font-bold">Mi</span>
+<div class="h-8 w-[2px] bg-primary"></div>
+</div>
+</div>
+<div class="flex items-end px-4 group cursor-pointer">
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-mono text-label-mono text-outline">Fa</span>
+<div class="h-6 w-[1px] bg-outline"></div>
+</div>
+</div>
+<div class="flex items-end px-4 group cursor-pointer">
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-mono text-label-mono text-outline">Fa#</span>
+<div class="h-4 w-[1px] bg-outline/50"></div>
+</div>
+</div>
+<div class="flex items-end px-4 group cursor-pointer">
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-mono text-label-mono text-outline">Sol</span>
+<div class="h-6 w-[1px] bg-outline"></div>
+</div>
+</div>
+<div class="flex items-end px-4 group cursor-pointer">
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-mono text-label-mono text-outline">Sol#</span>
+<div class="h-4 w-[1px] bg-outline/50"></div>
+</div>
+</div>
+<div class="flex items-end px-4 group cursor-pointer">
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-mono text-label-mono text-outline">La</span>
+<div class="h-6 w-[1px] bg-outline"></div>
+</div>
+</div>
+<div class="flex items-end px-4 group_cursor-pointer">
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-mono text-label-mono text-outline">Si</span>
+<div class="h-6 w-[1px] bg-outline"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tonal info -->
+<div class="mt-6 flex gap-3">
+<div class="flex-1 p-4 m3-card bg-surface-container-high">
+<span class="block font-label-mono text-[10px] text-outline uppercase mb-1">TONALITAT ORIGINAL</span>
+<span class="block font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Mi Major</span>
+</div>
+<div class="flex flex-col justify-center">
+<span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-full">arrow_forward</span>
+</div>
+<div class="flex-1 p-4 m3-card bg-surface-container-high">
+<span class="block font-label-mono text-[10px] text-outline uppercase mb-1">TONALITAT OBJECTIU</span>
+<span class="block font-headline-lg-mobile text-headline-lg-mobile text-secondary-fixed">Sol Major</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Access Section -->
+<section class="grid grid-cols-2 gap-4">
+<div class="m3-surface p-4 flex items-center gap-4 active:scale-95 transition-transform cursor-pointer border border-white/5">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">metronome</span>
+</div>
+<div>
+<span class="block font-button-text text-button-text">Metrònom</span>
+<span class="block font-label-mono text-[10px] text-outline">120 BPM</span>
+</div>
+</div>
+<div class="m3-surface p-4 flex items-center gap-4 active:scale-95 transition-transform cursor-pointer border border-white/5">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">library_music</span>
+</div>
+<div>
+<span class="block font-button-text text-button-text">Biblioteca</span>
+<span class="block font-label-mono text-[10px] text-outline">48 AJUSTOS</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (M3 style) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container flex justify-around items-center h-20 px-2 pb-2">
+<!-- Afinador (Active) -->
+<div class="flex flex-col items-center justify-center flex-1 group">
+<div class="relative flex items-center justify-center w-16 h-8 bg-secondary-container rounded-full text-on-secondary-container mb-1 transition-all active:scale-90">
+<span class="material-symbols-outlined !text-[24px]" style="font-variation-settings: 'FILL' 1;">tune</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface">Afinador</span>
+</div>
+<!-- Regla -->
+<div class="flex flex-col items-center justify-center flex-1 group active:scale-90 transition-transform">
+<div class="w-16 h-8 flex items-center justify-center rounded-full hover:bg-on-surface/5 mb-1">
+<span class="material-symbols-outlined text-on-surface-variant !text-[24px]">straighten</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">Regla</span>
+</div>
+<!-- Ajustos -->
+<div class="flex flex-col items-center justify-center flex-1 group active:scale-90 transition-transform">
+<div class="w-16 h-8 flex items-center justify-center rounded-full hover:bg-on-surface/5 mb-1">
+<span class="material-symbols-outlined text-on-surface-variant !text-[24px]">settings</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">Ajustos</span>
+</div>
+<!-- Biblioteca -->
+<div class="flex flex-col items-center justify-center flex-1 group active:scale-90 transition-transform">
+<div class="w-16 h-8 flex items-center justify-center rounded-full hover:bg-on-surface/5 mb-1">
+<span class="material-symbols-outlined text-on-surface-variant !text-[24px]">library_music</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">Biblioteca</span>
+</div>
+</nav>
+<!-- Android Navigation Bar (System) -->
+<div class="fixed bottom-0 w-full h-2 flex justify-center items-center z-[60] pointer-events-none">
+<div class="w-20 h-1 bg-on-surface/20 rounded-full mb-1"></div>
+</div>
+<script>
+        // Subtle micro-interaction for the ruler scrolling
+        const ruler = document.querySelector('.overflow-x-auto');
+        if (ruler) {
+            // Center the "Mi" note
+            setTimeout(() => {
+                const target = ruler.querySelector('.text-primary').parentElement.parentElement;
+                const offset = target.offsetLeft - (ruler.clientWidth / 2) + (target.clientWidth / 2);
+                ruler.scrollLeft = offset;
+            }, 100);
+        }
+
+        // Simulating some needle jitter for "live" feel
+        const needle = document.querySelector('.needle-animate');
+        setInterval(() => {
+            const jitter = (Math.random() - 0.5) * 1.5;
+            needle.style.transform = `translateX(-50%) rotate(${jitter}deg)`;
+        }, 150);
+    </script>
+</body></html>

@@ -1,0 +1,4 @@
+arb-dir: lib/core/localization
+template-arb-file: app_es.arb
+output-class: AppLocalizations
+output-dir: lib/core/localization

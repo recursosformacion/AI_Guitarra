@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Virtuoso Tuner - Pitch Pipe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#fabd00",
+                    "primary": "#9ecaff",
+                    "tertiary-fixed-dim": "#fabd00",
+                    "secondary-container": "#05e777",
+                    "surface-tint": "#9ecaff",
+                    "on-secondary-container": "#00622e",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-highest": "#353534",
+                    "primary-container": "#2196f3",
+                    "on-primary-container": "#002c4f",
+                    "inverse-on-surface": "#313030",
+                    "background": "#131313",
+                    "secondary-fixed": "#62ff96",
+                    "surface-variant": "#353534",
+                    "surface-bright": "#393939",
+                    "on-tertiary-container": "#392900",
+                    "on-background": "#e5e2e1",
+                    "inverse-surface": "#e5e2e1",
+                    "on-error": "#690005",
+                    "on-secondary": "#003918",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary-fixed-variant": "#005226",
+                    "on-tertiary-fixed": "#261a00",
+                    "secondary": "#7dffa2",
+                    "on-tertiary": "#3f2e00",
+                    "surface": "#131313",
+                    "secondary-fixed-dim": "#00e475",
+                    "on-surface": "#e5e2e1",
+                    "surface-container-low": "#1c1b1b",
+                    "tertiary-fixed": "#ffdf9e",
+                    "surface-dim": "#131313",
+                    "outline-variant": "#404752",
+                    "primary-fixed-dim": "#9ecaff",
+                    "tertiary-container": "#b98b00",
+                    "outline": "#89919d",
+                    "on-primary-fixed": "#001d36",
+                    "primary-fixed": "#d1e4ff",
+                    "on-primary-fixed-variant": "#00497d",
+                    "error-container": "#93000a",
+                    "on-primary": "#003258",
+                    "inverse-primary": "#0061a4",
+                    "surface-container": "#201f1f",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-fixed-variant": "#5b4300",
+                    "on-secondary-fixed": "#00210b",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#bfc7d4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-page": "20px",
+                    "gutter": "12px",
+                    "base-unit": "4px",
+                    "touch-target-min": "44px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "display-note": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "button-text": ["Inter"],
+                    "label-mono": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-note": ["84px", {"lineHeight": "84px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "button-text": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .note-button {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .note-button:active {
+            transform: scale(0.92);
+        }
+        .active-note {
+            box-shadow: 0 0 20px rgba(33, 150, 243, 0.3);
+            border-color: #9ecaff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .voice-segment {
+            transition: all 0.3s ease;
+        }
+        @keyframes glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .pulse-glow {
+            animation: glow 2s infinite ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md selection:bg-primary/30">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-margin-page h-touch-target-min backdrop-blur-xl bg-background/80 border-b border-white/10 shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 duration-150 cursor-pointer">menu</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary tracking-tight">Virtuoso Tuner</h1>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 duration-150 cursor-pointer">settings</span>
+</header>
+<main class="pt-20 pb-32 px-margin-page min-h-screen flex flex-col gap-6 max-w-lg mx-auto">
+<!-- Voice Selector (SATB) -->
+<section class="flex flex-col gap-3">
+<div class="flex justify-between items-end">
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-widest">Choral Range</span>
+<span class="text-primary font-bold text-sm" id="current-range">Soprano (C4-C6)</span>
+</div>
+<div class="glass-panel rounded-full p-1 flex items-center justify-between overflow-hidden">
+<button class="voice-btn flex-1 py-2 rounded-full font-button-text text-button-text bg-primary-container text-on-primary-container transition-all" onclick="setVoice('Soprano')">Soprano</button>
+<button class="voice-btn flex-1 py-2 rounded-full font-button-text text-button-text text-on-surface-variant hover:bg-surface-variant/30 transition-all" onclick="setVoice('Alto')">Alto</button>
+<button class="voice-btn flex-1 py-2 rounded-full font-button-text text-button-text text-on-surface-variant hover:bg-surface-variant/30 transition-all" onclick="setVoice('Tenor')">Tenor</button>
+<button class="voice-btn flex-1 py-2 rounded-full font-button-text text-button-text text-on-surface-variant hover:bg-surface-variant/30 transition-all" onclick="setVoice('Bajo')">Bajo</button>
+</div>
+</section>
+<!-- Sustain & Utility -->
+<section class="flex items-center justify-between glass-panel p-4 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+<div>
+<p class="font-button-text text-button-text text-on-surface leading-tight">Sustain Mode</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Continuous Tone</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="sustain-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</section>
+<!-- Main Visualizer Area -->
+<div class="relative flex-1 flex flex-col items-center justify-center py-8">
+<div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
+<div class="w-64 h-64 border-2 border-primary/20 rounded-full pulse-glow"></div>
+<div class="absolute w-48 h-48 border border-primary/10 rounded-full"></div>
+</div>
+<div class="text-center z-10">
+<h2 class="font-display-note text-display-note text-primary" id="display-note-val">C</h2>
+<p class="font-label-mono text-label-mono text-on-surface-variant mt-2 tracking-widest" id="display-freq">261.63 HZ</p>
+</div>
+</div>
+<!-- Note Grid (Circular Buttons) -->
+<div class="grid grid-cols-3 sm:grid-cols-4 gap-4 pb-4">
+<!-- Do (C) -->
+<button class="note-button glass-panel aspect-square rounded-full flex flex-col items-center justify-center border-white/5 active-note" onclick="playNote('C', 261.63, this)">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Do</span>
+<span class="font-label-mono text-label-mono text-primary">C</span>
+</button>
+<!-- Do# (C#) -->
+<button class="note-button glass-panel aspect-square rounded-full flex flex-col items-center justify-center border-white/5" onclick="playNote('C#', 277.18, this)">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Do#</span>
+<span class="font-label-mono text-label-mono text-primary">C#</span>
+</button>
+<!-- Re (D) -->
+<button class="note-button glass-panel aspect-square rounded-full flex flex-col items-center justify-center border-white/5" onclick="playNote('D', 293.66, this)">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Re</span>
+<span class="font-label-mono text-label-mono text-primary">D</span>
+</button>
+<!-- Re# (D#) -->
+<button class="note-button glass-panel aspect-square rounded-full flex flex-col items-center justify-center border-white/5" onclick="playNote('D#', 311.13, this)">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Re#</span>
+<span class="font-label-mono text-label-mono text-primary">D#</span>
+</button>
+<!-- Mi (E) -->
+<button class="note-button glass-panel aspect-square rounded-full flex flex-col items-center justify-center border-white/5" onclick="playNote('E', 329.63, this)">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Mi</span>
+<span class="font-label-mono text-label-mono text-primary">E</span>
+</button>
+<!-- Fa (F) -->
+<button class="note-button glass-panel aspect-square rounded-full flex flex-col items-center justify-center border-white/5" onclick="playNote('F', 349.23, this)">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Fa</span>
+<span class="font-label-mono text-label-mono text-primary">F</span>
+</button>
+<!-- Fa# (F#) -->
+<button class="note-button glass-panel aspect-square rounded-full flex flex-col items-center justify-center border-white/5" onclick="playNote('F#', 369.99, this)">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Fa#</span>
+<span class="font-label-mono text-label-mono text-primary">F#</span>
+</button>
+<!-- Sol (G) -->
+<button class="note-button glass-panel aspect-square rounded-full flex flex-col items-center justify-center border-white/5" onclick="playNote('G', 392.00, this)">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Sol</span>
+<span class="font-label-mono text-label-mono text-primary">G</span>
+</button>
+<!-- Sol# (G#) -->
+<button class="note-button glass-panel aspect-square rounded-full flex flex-col items-center justify-center border-white/5" onclick="playNote('G#', 415.30, this)">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Sol#</span>
+<span class="font-label-mono text-label-mono text-primary">G#</span>
+</button>
+<!-- La (A) -->
+<button class="note-button glass-panel aspect-square rounded-full flex flex-col items-center justify-center border-white/5" onclick="playNote('A', 440.00, this)">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">La</span>
+<span class="font-label-mono text-label-mono text-primary">A</span>
+</button>
+<!-- La# (A#) -->
+<button class="note-button glass-panel aspect-square rounded-full flex flex-col items-center justify-center border-white/5" onclick="playNote('A#', 466.16, this)">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">La#</span>
+<span class="font-label-mono text-label-mono text-primary">A#</span>
+</button>
+<!-- Si (B) -->
+<button class="note-button glass-panel aspect-square rounded-full flex flex-col items-center justify-center border-white/5" onclick="playNote('B', 493.88, this)">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Si</span>
+<span class="font-label-mono text-label-mono text-primary">B</span>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-lowest/90 backdrop-blur-20 border-t border-white/5 shadow-[0_-4px_20px_rgba(158,202,255,0.1)] rounded-t-full">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+<span class="font-label-mono text-label-mono mt-1">Tuner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="straighten">straighten</span>
+<span class="font-label-mono text-label-mono mt-1">Ruler</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="graphic_eq">graphic_eq</span>
+<span class="font-label-mono text-label-mono mt-1">Pitch Pipe</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+<span class="font-label-mono text-label-mono mt-1">Scores</span>
+</a>
+</nav>
+<script>
+        let audioContext = null;
+        let oscillator = null;
+        let gainNode = null;
+        let currentVoice = 'Soprano';
+        let octaveShift = 0; // Relative to Soprano (base C4)
+
+        const voiceMap = {
+            'Soprano': { shift: 0, range: 'C4-C6' },
+            'Alto': { shift: -1, range: 'F3-F5' },
+            'Tenor': { shift: -1, range: 'C3-C5' },
+            'Bajo': { shift: -2, range: 'E2-E4' }
+        };
+
+        function setVoice(voice) {
+            currentVoice = voice;
+            octaveShift = voiceMap[voice].shift;
+            
+            // Update UI
+            document.querySelectorAll('.voice-btn').forEach(btn => {
+                btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+                btn.classList.add('text-on-surface-variant', 'hover:bg-surface-variant/30');
+                if(btn.innerText === voice) {
+                    btn.classList.add('bg-primary-container', 'text-on-primary-container');
+                    btn.classList.remove('text-on-surface-variant', 'hover:bg-surface-variant/30');
+                }
+            });
+            document.getElementById('current-range').innerText = `${voice} (${voiceMap[voice].range})`;
+            stopNote();
+        }
+
+        function playNote(note, freq, btn) {
+            // UI Toggle
+            document.querySelectorAll('.note-button').forEach(b => b.classList.remove('active-note'));
+            btn.classList.add('active-note');
+            
+            // Text update
+            document.getElementById('display-note-val').innerText = note;
+            
+            // Calculate actual frequency based on octave shift
+            const finalFreq = freq * Math.pow(2, octaveShift);
+            document.getElementById('display-freq').innerText = `${finalFreq.toFixed(2)} HZ`;
+
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            stopNote();
+
+            oscillator = audioContext.createOscillator();
+            gainNode = audioContext.createGain();
+
+            oscillator.type = 'triangle'; // Pure, choral-like sound
+            oscillator.frequency.setValueAtTime(finalFreq, audioContext.currentTime);
+
+            gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+            gainNode.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + 0.05);
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.start();
+
+            const isSustain = document.getElementById('sustain-toggle').checked;
+            if (!isSustain) {
+                setTimeout(() => stopNote(), 1500);
+            }
+        }
+
+        function stopNote() {
+            if (oscillator) {
+                gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.1);
+                const oldOsc = oscillator;
+                setTimeout(() => oldOsc.stop(), 150);
+                oscillator = null;
+            }
+        }
+
+        // Handle sustain toggle
+        document.getElementById('sustain-toggle').addEventListener('change', (e) => {
+            if (!e.target.checked) stopNote();
+        });
+
+        // Initialize haptic feedback simulation
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', () => {
+                if (window.navigator.vibrate) window.navigator.vibrate(5);
+            });
+        });
+    </script>
+</body></html>

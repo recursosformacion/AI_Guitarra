@@ -1,0 +1,55 @@
+{
+  "@@locale": "es",
+  "appName": "Virtuoso Tuner",
+  "navHome": "Inicio",
+  "navTuner": "Afinador",
+  "navRuler": "Regla",
+  "navSettings": "Ajustes",
+  "navLibrary": "Biblioteca",
+  "statusConnected": "CONECTADO: BT_PEDAL_X1",
+  "statusLatency": "LATENCIA: {value}ms",
+  "@statusLatency": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLive": "ENTRADA EN VIVO",
+  "statusInTune": "AFINADO",
+  "statusFlat": "BEMOL",
+  "statusSharp": "SOSTENIDO",
+  "controlHz": "Hz",
+  "controlRef": "Ref",
+  "controlMode": "Modo",
+  "guitarMode": "Guitarra",
+  "chromaticMode": "Cromático",
+  "pitchPipeTitle": "Diapasón SATB",
+  "sustain": "Sostener",
+  "waveform": "Tipo de Onda",
+  "volume": "Volumen",
+  "soprano": "Soprano",
+  "alto": "Alto",
+  "tenor": "Tenor",
+  "bass": "Bajo",
+  "rulerTitle": "Regla de Trasposición",
+  "rulerCapo": "CEJILLA: {value}",
+  "@rulerCapo": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "originalKey": "TONALIDAD ORIGINAL",
+  "targetKey": "TONALIDAD OBJETIVO",
+  "scoreTitle": "Lector de Partituras",
+  "scoreHighlight": "Resaltar Voz",
+  "localFile": "Archivo Local",
+  "googleDrive": "Google Drive",
+  "settingsTitle": "Configuración de Afinación",
+  "settingsLanguage": "Idioma",
+  "settingsFrequency": "Frecuencia de Referencia",
+  "settingsTemperament": "Temperamento",
+  "settingsLatency": "Latencia del Sistema"
+}

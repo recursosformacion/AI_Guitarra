@@ -1,0 +1,55 @@
+{
+  "@@locale": "ca",
+  "appName": "Afinador Virtuós",
+  "navHome": "Inici",
+  "navTuner": "Afinador",
+  "navRuler": "Regla",
+  "navSettings": "Ajustos",
+  "navLibrary": "Biblioteca",
+  "statusConnected": "CONNECTAT: BT_PEDAL_X1",
+  "statusLatency": "LATÈNCIA: {value}ms",
+  "@statusLatency": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLive": "ENTRADA EN VIU",
+  "statusInTune": "AFINAT",
+  "statusFlat": "BEMOLL",
+  "statusSharp": "SOSTINGUT",
+  "controlHz": "Hz",
+  "controlRef": "Ref",
+  "controlMode": "Mode",
+  "guitarMode": "Guitarra",
+  "chromaticMode": "Cromàtic",
+  "pitchPipeTitle": "Diapasó SATB",
+  "sustain": "Sostenir",
+  "waveform": "Tipus d'Ona",
+  "volume": "Volum",
+  "soprano": "Soprano",
+  "alto": "Alt",
+  "tenor": "Tenor",
+  "bass": "Baix",
+  "rulerTitle": "Regla de Trasposició",
+  "rulerCapo": "CEJILLA: {value}",
+  "@rulerCapo": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "originalKey": "TONALITAT ORIGINAL",
+  "targetKey": "TONALITAT OBJECTIU",
+  "scoreTitle": "Lector de Partitures",
+  "scoreHighlight": "Ressaltar Veu",
+  "localFile": "Arxiu Local",
+  "googleDrive": "Google Drive",
+  "settingsTitle": "Ajustos d'Afinació",
+  "settingsLanguage": "Idioma",
+  "settingsFrequency": "Freqüència de Referència",
+  "settingsTemperament": "Temperament",
+  "settingsLatency": "Latència del Sistema"
+}

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#353534",
+                    "on-surface": "#e5e2e1",
+                    "inverse-surface": "#e5e2e1",
+                    "inverse-on-surface": "#313030",
+                    "secondary-container": "#05e777",
+                    "background": "#131313",
+                    "surface-container-lowest": "#0e0e0e",
+                    "error-container": "#93000a",
+                    "surface-bright": "#393939",
+                    "surface-container-high": "#2a2a2a",
+                    "secondary-fixed": "#62ff96",
+                    "on-primary-fixed-variant": "#00497d",
+                    "tertiary-fixed-dim": "#fabd00",
+                    "on-primary-fixed": "#001d36",
+                    "surface-tint": "#9ecaff",
+                    "outline": "#89919d",
+                    "on-secondary-fixed": "#00210b",
+                    "on-error": "#690005",
+                    "tertiary": "#fabd00",
+                    "secondary": "#7dffa2",
+                    "on-secondary": "#003918",
+                    "on-primary-container": "#002c4f",
+                    "on-tertiary-fixed": "#261a00",
+                    "on-background": "#e5e2e1",
+                    "outline-variant": "#404752",
+                    "surface-variant": "#353534",
+                    "inverse-primary": "#0061a4",
+                    "error": "#ffb4ab",
+                    "tertiary-container": "#b98b00",
+                    "surface-container-low": "#1c1b1b",
+                    "on-tertiary-container": "#392900",
+                    "surface-container": "#201f1f",
+                    "on-tertiary": "#3f2e00",
+                    "on-primary": "#003258",
+                    "primary-container": "#2196f3",
+                    "primary-fixed": "#d1e4ff",
+                    "primary": "#9ecaff",
+                    "tertiary-fixed": "#ffdf9e",
+                    "secondary-fixed-dim": "#00e475",
+                    "surface-dim": "#131313",
+                    "primary-fixed-dim": "#9ecaff",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#5b4300",
+                    "surface": "#131313",
+                    "on-surface-variant": "#bfc7d4",
+                    "on-secondary-fixed-variant": "#005226",
+                    "on-secondary-container": "#00622e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "12px",
+                    "margin-page": "20px",
+                    "base-unit": "4px",
+                    "touch-target-min": "44px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "button-text": ["Inter"],
+                    "label-mono": ["JetBrains Mono"],
+                    "display-note": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "button-text": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-note": ["84px", {"lineHeight": "84px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .tempo-dial-glow {
+            box-shadow: 0 0 40px rgba(33, 150, 243, 0.1);
+        }
+        @keyframes pendulum {
+            0% { transform: rotate(-25deg); }
+            50% { transform: rotate(25deg); }
+            100% { transform: rotate(-25deg); }
+        }
+        .pendulum-active {
+            animation: pendulum var(--tempo-duration) ease-in-out infinite;
+            transform-origin: top center;
+        }
+        .beat-dot.active {
+            background-color: #2196f3;
+            box-shadow: 0 0 12px #2196f3;
+            transform: scale(1.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen overflow-x-hidden flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-page h-touch-target-min bg-surface/80 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="music_note">music_note</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">PitchPerfect</h1>
+</div>
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+</header>
+<main class="flex-1 mt-touch-target-min mb-[72px] flex flex-col items-center justify-center px-margin-page gap-8 py-8">
+<!-- Pendulum Visualizer Area -->
+<div class="w-full flex flex-col items-center gap-4">
+<div class="h-1 bg-surface-container-highest w-full rounded-full overflow-hidden relative">
+<div class="absolute top-0 h-full w-4 bg-primary-container blur-sm opacity-50" id="pendulum-track" style="left: 50%; transform: translateX(-50%);"></div>
+</div>
+<div class="flex gap-4 justify-center items-center" id="beat-indicator-container">
+<div class="beat-dot w-3 h-3 rounded-full bg-surface-container-highest active transition-all duration-150"></div>
+<div class="beat-dot w-2 h-2 rounded-full bg-surface-container-highest transition-all duration-150"></div>
+<div class="beat-dot w-2 h-2 rounded-full bg-surface-container-highest transition-all duration-150"></div>
+<div class="beat-dot w-2 h-2 rounded-full bg-surface-container-highest transition-all duration-150"></div>
+</div>
+</div>
+<!-- Main Tempo Dial -->
+<div class="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center">
+<!-- Progress Ring -->
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle class="text-surface-container-highest" cx="50%" cy="50%" fill="transparent" r="48%" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-primary-container transition-all duration-300" cx="50%" cy="50%" fill="transparent" id="tempo-ring" r="48%" stroke="currentColor" stroke-dasharray="1000" stroke-dashoffset="300" stroke-width="6"></circle>
+</svg>
+<!-- Dial Content -->
+<div class="glass-panel w-[85%] h-[85%] rounded-full flex flex-col items-center justify-center tempo-dial-glow shadow-inner relative z-10">
+<span class="font-label-mono text-label-mono text-on-surface-variant/60 uppercase tracking-widest">Tempo</span>
+<div class="flex items-baseline gap-1">
+<span class="font-display-note text-display-note text-on-surface" id="bpm-display">120</span>
+<span class="font-label-mono text-label-mono text-primary-container">BPM</span>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant italic mt-2" id="tempo-marking">Allegro</span>
+</div>
+<!-- Adjustment Buttons Overlay -->
+<div class="absolute -bottom-4 w-full flex justify-between px-4 z-20">
+<button class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface border border-white/10 flex items-center justify-center active:scale-90 transition-all hover:bg-surface-bright" id="minus-btn">
+<span class="material-symbols-outlined" data-icon="remove">remove</span>
+</button>
+<button class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-lg active:scale-95 transition-all hover:opacity-90" id="play-pause-btn">
+<span class="material-symbols-outlined !text-4xl" data-icon="play_arrow" id="play-icon">play_arrow</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface border border-white/10 flex items-center justify-center active:scale-90 transition-all hover:bg-surface-bright" id="plus-btn">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</div>
+<!-- Secondary Controls Grid -->
+<div class="w-full max-w-md grid grid-cols-2 gap-4 mt-4">
+<!-- Time Signature Selector -->
+<div class="glass-panel p-4 rounded-xl flex flex-col gap-3">
+<span class="font-label-mono text-[10px] text-on-surface-variant uppercase tracking-widest">Time Signature</span>
+<div class="flex flex-wrap gap-2">
+<button class="flex-1 py-1 px-2 rounded bg-primary-container/20 text-primary-container font-label-mono border border-primary-container/30 text-xs">4/4</button>
+<button class="flex-1 py-1 px-2 rounded bg-surface-container-highest/30 text-on-surface-variant font-label-mono border border-white/5 text-xs">3/4</button>
+<button class="flex-1 py-1 px-2 rounded bg-surface-container-highest/30 text-on-surface-variant font-label-mono border border-white/5 text-xs">6/8</button>
+</div>
+</div>
+<!-- Subdivision Controls -->
+<div class="glass-panel p-4 rounded-xl flex flex-col gap-3">
+<span class="font-label-mono text-[10px] text-on-surface-variant uppercase tracking-widest">Subdivision</span>
+<div class="flex justify-around items-center">
+<button class="text-primary-container active:scale-90 transition-all">
+<span class="material-symbols-outlined" data-icon="music_note" data-weight="fill">music_note</span>
+</button>
+<button class="text-on-surface-variant/40 active:scale-90 transition-all">
+<span class="material-symbols-outlined" data-icon="notes">notes</span>
+</button>
+<button class="text-on-surface-variant/40 active:scale-90 transition-all">
+<span class="material-symbols-outlined" data-icon="fluid_med">fluid_med</span>
+</button>
+</div>
+</div>
+<!-- Sound Preset -->
+<div class="glass-panel p-4 rounded-xl flex flex-col gap-3 col-span-2">
+<div class="flex justify-between items-center">
+<span class="font-label-mono text-[10px] text-on-surface-variant uppercase tracking-widest">Sound Profile</span>
+<span class="text-xs text-primary-container font-label-mono">Woodblock</span>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary-container text-on-primary-container text-xs font-bold transition-all">Wood</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-bold border border-white/5 transition-all">Digital</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-bold border border-white/5 transition-all">Voice</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant text-xs font-bold border border-white/5 transition-all">Classic Click</button>
+</div>
+</div>
+</div>
+<!-- Tap Tempo Section -->
+<button class="w-full max-w-md py-4 glass-panel rounded-xl border-dashed border-primary-container/30 text-primary-container/60 font-bold uppercase tracking-widest hover:bg-primary-container/5 transition-colors active:scale-[0.98] duration-100">
+            Tap Tempo
+        </button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter pb-safe h-[72px] bg-surface-container-lowest/80 backdrop-blur-2xl border-t border-white/5 shadow-[0_-4px_24px_rgba(0,0,0,0.5)] rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-on-surface transition-colors cursor-pointer active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+<span class="font-label-mono text-label-mono">Tuner</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container/20 text-secondary-fixed rounded-full px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="graphic_eq">graphic_eq</span>
+<span class="font-label-mono text-label-mono">Pitch Pipe</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-on-surface transition-colors cursor-pointer active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-mono text-label-mono">Score</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-on-surface transition-colors cursor-pointer active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="straighten">straighten</span>
+<span class="font-label-mono text-label-mono">Ruler</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-on-surface transition-colors cursor-pointer active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+<span class="font-label-mono text-label-mono">Library</span>
+</div>
+</nav>
+<script>
+        let bpm = 120;
+        let isPlaying = false;
+        let beatCount = 0;
+        let timerId = null;
+
+        const bpmDisplay = document.getElementById('bpm-display');
+        const playBtn = document.getElementById('play-pause-btn');
+        const playIcon = document.getElementById('play-icon');
+        const plusBtn = document.getElementById('plus-btn');
+        const minusBtn = document.getElementById('minus-btn');
+        const tempoMarking = document.getElementById('tempo-marking');
+        const dots = document.querySelectorAll('.beat-dot');
+        const tempoRing = document.getElementById('tempo-ring');
+
+        function getTempoMarking(val) {
+            if (val < 60) return "Largo";
+            if (val < 76) return "Adagio";
+            if (val < 108) return "Andante";
+            if (val < 120) return "Moderato";
+            if (val < 156) return "Allegro";
+            if (val < 176) return "Vivace";
+            return "Presto";
+        }
+
+        function updateBPM(newBpm) {
+            bpm = Math.max(40, Math.min(240, newBpm));
+            bpmDisplay.innerText = bpm;
+            tempoMarking.innerText = getTempoMarking(bpm);
+            
+            // Update ring progress (purely visual mapping)
+            const offset = 1000 - (bpm - 40) / (240 - 40) * 600;
+            tempoRing.style.strokeDashoffset = offset;
+            
+            if (isPlaying) {
+                stopMetronome();
+                startMetronome();
+            }
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                playIcon.innerText = 'pause';
+                startMetronome();
+            } else {
+                playIcon.innerText = 'play_arrow';
+                stopMetronome();
+                resetDots();
+            }
+        }
+
+        function startMetronome() {
+            const interval = (60 / bpm) * 1000;
+            timerId = setInterval(() => {
+                beatCount = (beatCount + 1) % 4;
+                updateVisuals(beatCount);
+            }, interval);
+        }
+
+        function stopMetronome() {
+            clearInterval(timerId);
+        }
+
+        function updateVisuals(currentBeat) {
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentBeat);
+                if (index === currentBeat) {
+                    dot.classList.add('scale-125');
+                    setTimeout(() => dot.classList.remove('scale-125'), 100);
+                }
+            });
+        }
+
+        function resetDots() {
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === 0);
+            });
+            beatCount = 0;
+        }
+
+        plusBtn.addEventListener('click', () => updateBPM(bpm + 1));
+        minusBtn.addEventListener('click', () => updateBPM(bpm - 1));
+        playBtn.addEventListener('click', togglePlay);
+
+        // Initial state
+        updateBPM(120);
+
+        // Micro-interaction for long press
+        let pressTimer;
+        [plusBtn, minusBtn].forEach(btn => {
+            btn.addEventListener('mousedown', (e) => {
+                const diff = btn.id === 'plus-btn' ? 1 : -1;
+                pressTimer = setInterval(() => updateBPM(bpm + diff), 100);
+            });
+            btn.addEventListener('mouseup', () => clearInterval(pressTimer));
+            btn.addEventListener('mouseleave', () => clearInterval(pressTimer));
+        });
+    </script>
+</body></html>
