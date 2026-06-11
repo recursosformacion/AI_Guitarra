@@ -64,28 +64,30 @@ class _ScoreReaderScreenState extends ConsumerState<ScoreReaderScreen> {
   }
 
   Future<void> _importDriveSharedLink() async {
+    final l10n = AppLocalizations.of(context)!;
     final controller = TextEditingController();
     final url = await showDialog<String>(
       context: context,
       builder: (context) {
         return AlertDialog(
           backgroundColor: ObsidianTheme.surfaceElevated,
-          title: const Text('Importar desde enlace de Google Drive'),
+          title: Text(l10n.importDriveLink),
           content: TextField(
             controller: controller,
             autofocus: true,
-            decoration: const InputDecoration(
-              hintText: 'Pega aquí el enlace compartido del PDF',
+            decoration: InputDecoration(
+              hintText: l10n.pasteDriveLink,
+              helperText: 'Ej: https://drive.google.com/file/d/FILE_ID/view',
             ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancelar'),
+              child: Text(l10n.cancel),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(context, controller.text.trim()),
-              child: const Text('Importar'),
+              child: Text(l10n.import),
             ),
           ],
         );
@@ -94,11 +96,26 @@ class _ScoreReaderScreenState extends ConsumerState<ScoreReaderScreen> {
 
     if (url == null || url.isEmpty) return;
 
+    // Validate URL format
+    if (!url.contains('drive.google.com') && !url.contains('drive.usercontent.google.com')) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.driveError),
+          backgroundColor: ObsidianTheme.warning,
+        ),
+      );
+      return;
+    }
+
     final fileId = _extractDriveFileId(url);
     if (fileId == null) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No se pudo extraer el ID del archivo de Drive')),
+        SnackBar(
+          content: Text(l10n.driveError),
+          backgroundColor: ObsidianTheme.warning,
+        ),
       );
       return;
     }
@@ -106,16 +123,29 @@ class _ScoreReaderScreenState extends ConsumerState<ScoreReaderScreen> {
     final notifier = ref.read(scoreProvider.notifier);
     notifier.startLoadingPdf();
 
+    HttpClient? client;
     try {
       final exportUri = Uri.parse('https://drive.google.com/uc?export=download&id=$fileId');
-      final client = HttpClient();
+      client = HttpClient();
       final request = await client.getUrl(exportUri);
       final response = await request.close();
-      if (response.statusCode != 200) {
-        throw Exception('Respuesta HTTP ${response.statusCode}');
+      
+      if (response.statusCode == 404) {
+        throw Exception('Archivo no encontrado. Verifica que el enlace sea público o compartido contigo.');
+      } else if (response.statusCode == 403) {
+        throw Exception('Acceso denegado. El archivo puede ser privado.');
+      } else if (response.statusCode != 200) {
+        throw Exception('Error HTTP ${response.statusCode}: No se pudo descargar el archivo.');
       }
 
       final bytes = await consolidateHttpClientResponseBytes(response);
+      
+      // Validate PDF magic bytes
+      if (bytes.length < 4 || bytes[0] != 0x25 || bytes[1] != 0x50 || 
+          bytes[2] != 0x44 || bytes[3] != 0x46) {
+        throw Exception('El archivo descargado no parece ser un PDF válido.');
+      }
+      
       final tempDir = Directory.systemTemp;
       final file = File('${tempDir.path}/score_drive_$fileId.pdf');
       await file.writeAsBytes(bytes, flush: true);
@@ -128,8 +158,15 @@ class _ScoreReaderScreenState extends ConsumerState<ScoreReaderScreen> {
       notifier.setPdfPath(null);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error importando desde Drive: $e')),
+        SnackBar(
+          content: Text(l10n.pdfError(e.toString())),
+          backgroundColor: ObsidianTheme.warning,
+          duration: const Duration(seconds: 4),
+        ),
       );
+    } finally {
+      // Clean up HttpClient
+      try { client?.close(); } catch (_) {}
     }
   }
 
@@ -155,10 +192,27 @@ class _ScoreReaderScreenState extends ConsumerState<ScoreReaderScreen> {
         allowedExtensions: ['pdf'],
       );
 
-      if (result != null && result.files.single.path != null) {
+      if (result != null && result.files.isNotEmpty && result.files.single.path != null) {
         final path = result.files.single.path!;
+        final fileName = result.files.single.name;
+        
+        // Validate file size (max 50MB for PDF)
+        final file = File(path);
+        final fileSize = await file.length();
+        if (fileSize > 50 * 1024 * 1024) {
+          notifier.setPdfPath(null);
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('El archivo es demasiado grande (${(fileSize / 1024 / 1024).toStringAsFixed(1)}MB). Máximo 50MB.'),
+              backgroundColor: ObsidianTheme.warning,
+            ),
+          );
+          return;
+        }
+        
         notifier.setPdfPath(path);
-        _sourceLabel = 'Local: ${result.files.single.name}';
+        _sourceLabel = 'Local: $fileName';
         setState(() {
           _currentPdfPath = path;
           _pdfController = PdfController(
@@ -170,8 +224,14 @@ class _ScoreReaderScreenState extends ConsumerState<ScoreReaderScreen> {
       }
     } catch (e) {
       notifier.setPdfPath(null);
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Error al cargar PDF: $e")),
+        SnackBar(
+          content: Text(l10n.pdfError(e.toString())),
+          backgroundColor: ObsidianTheme.warning,
+          duration: const Duration(seconds: 4),
+        ),
       );
     }
   }

@@ -83,14 +83,49 @@ class TunerNotifier extends StateNotifier<TunerState> {
   int _missedFrames = 0;
   static const int sampleRate = 44100;
   static const int bufferSize = 2048;
-  static const List<_GuitarString> _standardStrings = [
-    _GuitarString(name: '6a (Mi2)', frequency: 82.41),
-    _GuitarString(name: '5a (La2)', frequency: 110.00),
-    _GuitarString(name: '4a (Re3)', frequency: 146.83),
-    _GuitarString(name: '3a (Sol3)', frequency: 196.00),
-    _GuitarString(name: '2a (Si3)', frequency: 246.94),
-    _GuitarString(name: '1a (Mi4)', frequency: 329.63),
+  // Standard Guitar (E2-E4)
+  static const List<_InstrumentString> _guitarStandard = [
+    _InstrumentString(name: '6ª (Mi2)', frequency: 82.41, instrument: 'Guitarra'),
+    _InstrumentString(name: '5ª (La2)', frequency: 110.00, instrument: 'Guitarra'),
+    _InstrumentString(name: '4ª (Re3)', frequency: 146.83, instrument: 'Guitarra'),
+    _InstrumentString(name: '3ª (Sol3)', frequency: 196.00, instrument: 'Guitarra'),
+    _InstrumentString(name: '2ª (Si3)', frequency: 246.94, instrument: 'Guitarra'),
+    _InstrumentString(name: '1ª (Mi4)', frequency: 329.63, instrument: 'Guitarra'),
   ];
+
+  // Ukulele (G4-C4-E4-A4) - Soprano/Concert/Tenor tuning
+  static const List<_InstrumentString> _ukuleleStandard = [
+    _InstrumentString(name: '4ª (Sol4)', frequency: 392.00, instrument: 'Ukulele'),
+    _InstrumentString(name: '3ª (Do4)', frequency: 261.63, instrument: 'Ukulele'),
+    _InstrumentString(name: '2ª (Mi4)', frequency: 329.63, instrument: 'Ukulele'),
+    _InstrumentString(name: '1ª (La4)', frequency: 440.00, instrument: 'Ukulele'),
+  ];
+
+  // Violin (G3-D4-A4-E5)
+  static const List<_InstrumentString> _violinStandard = [
+    _InstrumentString(name: '4ª (Sol3)', frequency: 196.00, instrument: 'Violín'),
+    _InstrumentString(name: '3ª (Re4)', frequency: 293.66, instrument: 'Violín'),
+    _InstrumentString(name: '2ª (La4)', frequency: 440.00, instrument: 'Violín'),
+    _InstrumentString(name: '1ª (Mi5)', frequency: 659.25, instrument: 'Violín'),
+  ];
+
+  // Bass Guitar (E1-A1-D2-G2) - 4 string standard
+  static const List<_InstrumentString> _bassStandard = [
+    _InstrumentString(name: '4ª (Mi1)', frequency: 41.20, instrument: 'Bajo'),
+    _InstrumentString(name: '3ª (La1)', frequency: 55.00, instrument: 'Bajo'),
+    _InstrumentString(name: '2ª (Re2)', frequency: 73.42, instrument: 'Bajo'),
+    _InstrumentString(name: '1ª (Sol2)', frequency: 98.00, instrument: 'Bajo'),
+  ];
+
+  // Cello (C2-G2-D3-A3)
+  static const List<_InstrumentString> _celloStandard = [
+    _InstrumentString(name: '4ª (Do2)', frequency: 65.41, instrument: 'Violonchelo'),
+    _InstrumentString(name: '3ª (Sol2)', frequency: 98.00, instrument: 'Violonchelo'),
+    _InstrumentString(name: '2ª (Re3)', frequency: 146.83, instrument: 'Violonchelo'),
+    _InstrumentString(name: '1ª (La3)', frequency: 220.00, instrument: 'Violonchelo'),
+  ];
+
+  static const List<_InstrumentString> _standardStrings = _guitarStandard;
   static const double _maxStringDetectionCents = 180.0;
   static const double _inTuneCents = 4.0;
   static const double _minRms = 0.007;
@@ -351,11 +386,16 @@ final tunerProvider = StateNotifierProvider<TunerNotifier, TunerState>((ref) {
   return TunerNotifier();
 });
 
-class _GuitarString {
+class _InstrumentString {
   final String name;
   final double frequency;
+  final String instrument;
 
-  const _GuitarString({required this.name, required this.frequency});
+  const _InstrumentString({
+    required this.name,
+    required this.frequency,
+    required this.instrument,
+  });
 }
 
 class _StringDetection {
