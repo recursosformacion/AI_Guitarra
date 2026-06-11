@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -147,7 +146,7 @@ class DashboardScreen extends ConsumerWidget {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              "LIVE",
+                              l10n.statusLive,
                               style: GoogleFonts.jetBrainsMono(
                                 fontSize: 9,
                                 fontWeight: FontWeight.bold,
@@ -321,20 +320,20 @@ class DashboardScreen extends ConsumerWidget {
                 Expanded(
                   child: _buildQuickAccessCard(
                     Icons.av_timer_rounded,
-                    "Metrònom / Metr.",
-                    "120 BPM",
+                    l10n.quickAccessMetronome,
+                    l10n.bpmValue(120),
                     ObsidianTheme.primary,
-                    () => onNavigateToTab(6),
+                    () => onNavigateToTab(5),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: _buildQuickAccessCard(
                     Icons.fitness_center_rounded,
-                    "Entrenamiento",
-                    "Escalas",
+                    l10n.quickAccessTraining,
+                    l10n.scales,
                     ObsidianTheme.warning,
-                    () => onNavigateToTab(7),
+                    () => onNavigateToTab(6),
                   ),
                 ),
               ],
@@ -345,8 +344,8 @@ class DashboardScreen extends ConsumerWidget {
                 Expanded(
                   child: _buildQuickAccessCard(
                     Icons.library_music_rounded,
-                    "Biblioteca",
-                    "48 presets",
+                    l10n.quickAccessLibrary,
+                    l10n.presets,
                     ObsidianTheme.success,
                     () => onNavigateToTab(4), // Navigate to sheet music library (score reader)
                   ),

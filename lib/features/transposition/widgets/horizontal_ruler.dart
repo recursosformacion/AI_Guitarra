@@ -95,8 +95,6 @@ class _HorizontalRulerState extends State<HorizontalRuler> {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-
     return Container(
       height: 90,
       decoration: BoxDecoration(

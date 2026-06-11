@@ -65,14 +65,6 @@ class _SheetMusicPainter extends CustomPainter {
       ..strokeWidth = 1.5
       ..style = PaintingStyle.stroke;
 
-    final Paint notePaint = Paint()
-      ..color = ObsidianTheme.textOnSurface
-      ..style = PaintingStyle.fill;
-
-    final Paint stemPaint = Paint()
-      ..color = ObsidianTheme.textOnSurface
-      ..strokeWidth = 1.5;
-
     // Draw the 4 SATB staves
     for (int staffIdx = 0; staffIdx < 4; staffIdx++) {
       final double staffY = firstStaffY + (staffIdx * staffSpacing);
