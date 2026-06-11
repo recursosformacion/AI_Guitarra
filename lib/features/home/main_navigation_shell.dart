@@ -80,8 +80,8 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
             _buildDrawerItem(2, Icons.audiotrack_rounded, l10n.pitchPipeTitle),
             _buildDrawerItem(3, Icons.straighten_rounded, l10n.rulerTitle),
             _buildDrawerItem(4, Icons.library_music_rounded, l10n.scoreTitle),
-            _buildDrawerItem(5, Icons.av_timer_rounded, 'Metronomo'),
-            _buildDrawerItem(6, Icons.fitness_center_rounded, 'Entrenamiento'),
+            _buildDrawerItem(5, Icons.av_timer_rounded, l10n.navMetronome),
+            _buildDrawerItem(6, Icons.fitness_center_rounded, l10n.navTraining),
             _buildDrawerItem(7, Icons.settings_rounded, l10n.navSettings),
           ],
         ),
@@ -125,7 +125,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
               BottomNavigationBarItem(
                 icon: const Icon(Icons.music_note_outlined),
                 activeIcon: const Icon(Icons.music_note_rounded, color: ObsidianTheme.primary),
-                label: "Pipe",
+                label: l10n.navPitchPipe,
               ),
               BottomNavigationBarItem(
                 icon: const Icon(Icons.straighten_outlined),
@@ -135,17 +135,17 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
               BottomNavigationBarItem(
                 icon: const Icon(Icons.library_music_outlined),
                 activeIcon: const Icon(Icons.library_music_rounded, color: ObsidianTheme.primary),
-                label: "Score",
+                label: l10n.navScore,
               ),
-              const BottomNavigationBarItem(
-                icon: Icon(Icons.av_timer_outlined),
-                activeIcon: Icon(Icons.av_timer_rounded, color: ObsidianTheme.primary),
-                label: "Metro",
+              BottomNavigationBarItem(
+                icon: const Icon(Icons.av_timer_outlined),
+                activeIcon: const Icon(Icons.av_timer_rounded, color: ObsidianTheme.primary),
+                label: l10n.quickAccessMetronome,
               ),
-              const BottomNavigationBarItem(
-                icon: Icon(Icons.fitness_center_outlined),
-                activeIcon: Icon(Icons.fitness_center_rounded, color: ObsidianTheme.primary),
-                label: "Ensayo",
+              BottomNavigationBarItem(
+                icon: const Icon(Icons.fitness_center_outlined),
+                activeIcon: const Icon(Icons.fitness_center_rounded, color: ObsidianTheme.primary),
+                label: l10n.quickAccessTraining,
               ),
               BottomNavigationBarItem(
                 icon: const Icon(Icons.settings_outlined),

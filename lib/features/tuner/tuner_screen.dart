@@ -89,7 +89,7 @@ class _TunerScreenState extends ConsumerState<TunerScreen> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    state.isListening ? l10n.statusLive : "Afinador inactivo / inactiu",
+                    state.isListening ? l10n.statusLive : l10n.statusInactive,
                     style: GoogleFonts.jetBrainsMono(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
@@ -119,7 +119,7 @@ class _TunerScreenState extends ConsumerState<TunerScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      "Se requiere acceso al micrófono para afinar / Es requereix micròfon",
+                      l10n.statusNoPermission,
                       textAlign: TextAlign.center,
                       style: GoogleFonts.inter(
                         fontSize: 14,
@@ -137,7 +137,7 @@ class _TunerScreenState extends ConsumerState<TunerScreen> {
                         ),
                       ),
                       onPressed: () => notifier.startListening(),
-                      child: const Text("Permitir / Permetre"),
+                      child: Text(l10n.allowPermission),
                     ),
                   ],
                 ),
@@ -250,7 +250,7 @@ class _TunerScreenState extends ConsumerState<TunerScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Cuerda objetivo',
+                      l10n.targetString,
                       style: GoogleFonts.jetBrainsMono(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
@@ -268,7 +268,7 @@ class _TunerScreenState extends ConsumerState<TunerScreen> {
                     ),
                     if (state.guitarStringTargetHz != null)
                       Text(
-                        'Objetivo: ${state.guitarStringTargetHz!.toStringAsFixed(2)} Hz',
+                        l10n.targetFrequency(state.guitarStringTargetHz!.toStringAsFixed(2)),
                         style: GoogleFonts.jetBrainsMono(
                           fontSize: 12,
                           color: ObsidianTheme.outline,

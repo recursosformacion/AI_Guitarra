@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:virtuoso_tuner/core/theme.dart';
+import 'package:virtuoso_tuner/core/localization/app_localizations.dart';
 import 'package:virtuoso_tuner/features/metronome/metronome_provider.dart';
 
 class MetronomeScreen extends ConsumerWidget {
@@ -9,13 +10,14 @@ class MetronomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(metronomeProvider);
     final notifier = ref.read(metronomeProvider.notifier);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Metronomo',
+          l10n.metronomeTitle,
           style: GoogleFonts.inter(fontSize: 22, fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.transparent,
@@ -38,10 +40,10 @@ class MetronomeScreen extends ConsumerWidget {
                 ),
                 child: Column(
                   children: [
-                    Text('Tempo', style: GoogleFonts.jetBrainsMono(color: ObsidianTheme.outline)),
+                    Text(l10n.metronomeTempo, style: GoogleFonts.jetBrainsMono(color: ObsidianTheme.outline)),
                     const SizedBox(height: 8),
                     Text('${state.bpm}', style: GoogleFonts.inter(fontSize: 64, fontWeight: FontWeight.w900)),
-                    Text('BPM', style: GoogleFonts.jetBrainsMono(color: ObsidianTheme.primary)),
+                    Text(l10n.metronomeBpm, style: GoogleFonts.jetBrainsMono(color: ObsidianTheme.primary)),
                     Slider(
                       value: state.bpm.toDouble(),
                       min: 40,
@@ -52,9 +54,9 @@ class MetronomeScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              _switchTile('Sonido', state.soundEnabled, notifier.toggleSound),
-              _switchTile('Destello de pantalla', state.screenFlashEnabled, notifier.toggleScreenFlash),
-              _switchTile('Destello de flash (si disponible)', state.flashLedEnabled, notifier.toggleFlashLed),
+              _switchTile(l10n.metronomeSound, state.soundEnabled, notifier.toggleSound),
+              _switchTile(l10n.metronomeScreenFlash, state.screenFlashEnabled, notifier.toggleScreenFlash),
+              _switchTile(l10n.metronomeFlashLed, state.flashLedEnabled, notifier.toggleFlashLed),
               const SizedBox(height: 20),
               Row(
                 children: [
@@ -62,7 +64,7 @@ class MetronomeScreen extends ConsumerWidget {
                     child: ElevatedButton.icon(
                       onPressed: state.isRunning ? null : notifier.start,
                       icon: const Icon(Icons.play_arrow_rounded),
-                      label: const Text('Start'),
+                      label: Text(l10n.metronomeStart),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -71,7 +73,7 @@ class MetronomeScreen extends ConsumerWidget {
                       style: ElevatedButton.styleFrom(backgroundColor: Colors.red.withValues(alpha: 0.2)),
                       onPressed: state.isRunning ? notifier.stop : null,
                       icon: const Icon(Icons.stop_rounded),
-                      label: const Text('Stop'),
+                      label: Text(l10n.metronomeStop),
                     ),
                   ),
                 ],

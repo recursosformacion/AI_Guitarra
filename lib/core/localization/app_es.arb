@@ -6,6 +6,10 @@
   "navRuler": "Regla",
   "navSettings": "Ajustes",
   "navLibrary": "Biblioteca",
+  "navMetronome": "Metrónomo",
+  "navTraining": "Entrenamiento",
+  "navPitchPipe": "Diapasón",
+  "navScore": "Partituras",
   "statusConnected": "CONECTADO: BT_PEDAL_X1",
   "statusLatency": "LATENCIA: {value}ms",
   "@statusLatency": {
@@ -19,6 +23,10 @@
   "statusInTune": "AFINADO",
   "statusFlat": "BEMOL",
   "statusSharp": "SOSTENIDO",
+  "statusInactive": "Afinador inactivo",
+  "statusNoPermission": "Sin permiso de micrófono",
+  "statusListening": "Escuchando nota...",
+  "allowPermission": "Permitir / Permetre",
   "controlHz": "Hz",
   "controlRef": "Ref",
   "controlMode": "Modo",
@@ -51,5 +59,184 @@
   "settingsLanguage": "Idioma",
   "settingsFrequency": "Frecuencia de Referencia",
   "settingsTemperament": "Temperamento",
-  "settingsLatency": "Latencia del Sistema"
+  "settingsLatency": "Latencia del Sistema",
+  "settingsAudioEngine": "Motor de audio global",
+  "settingsSoundFont": "Cargar .sf2",
+  "settingsMidiProgram": "Instrumento MIDI",
+  "metronomeTitle": "Metrónomo",
+  "metronomeBpm": "BPM",
+  "metronomeTempo": "Tempo",
+  "metronomeStart": "Iniciar",
+  "metronomeStop": "Detener",
+  "metronomeSound": "Sonido",
+  "metronomeScreenFlash": "Destello de pantalla",
+  "metronomeFlashLed": "Destello de flash",
+  "trainingTitle": "Entrenamiento",
+  "trainingStatus": "Estado",
+  "trainingMatches": "Aciertos: {matched}/{total}",
+  "@trainingMatches": {
+    "placeholders": {
+      "matched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingPlayScale": "Reproducir escala y escuchar",
+  "trainingReset": "Reset",
+  "trainingListeningTime": "Tiempo de escucha: {seconds}s",
+  "@trainingListeningTime": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "trainingDetected": "Detectado: {note} ({frequency} Hz)",
+  "@trainingDetected": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      },
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
+  "trainingCompared": "Comparadas: {compared}/{total}",
+  "@trainingCompared": {
+    "placeholders": {
+      "compared": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "targetString": "Cuerda objetivo",
+  "targetFrequency": "Objetivo: {hz} Hz",
+  "@targetFrequency": {
+    "placeholders": {
+      "hz": {
+        "type": "String"
+      }
+    }
+  },
+  "tuningHintTuned": "Afinada",
+  "tuningHintTighten": "Subir tensión (apretar clavija)",
+  "tuningHintLoosen": "Bajar tensión (aflojar clavija)",
+  "tuningHintNoMatch": "No coincide con cuerda estándar",
+  "tuningHintListen": "Escucha una cuerda al aire",
+  "instrumentPiano": "Piano",
+  "instrumentOrgan": "Órgano",
+  "instrumentGuitarNylon": "Guitarra (nylon)",
+  "instrumentGuitarSteel": "Guitarra (steel)",
+  "audioSynth": "Synth",
+  "audioMidi": "MIDI",
+  "loading": "Cargando...",
+  "none": "ninguno",
+  "soundFontLoaded": "SoundFont: {name}",
+  "@soundFontLoaded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "soundFontNone": "SoundFont: ninguno",
+  "semitones": "SEMITONOS / SEMITONS",
+  "measure": "Compás: {current} / {total}",
+  "@measure": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "play": "Tocar / Repr.",
+  "pause": "Pausar",
+  "source": "Origen: {label}",
+  "@source": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAccessMetronome": "Metrònom / Metr.",
+  "quickAccessTraining": "Entrenamiento",
+  "quickAccessLibrary": "Biblioteca",
+  "scales": "Escalas",
+  "presets": "48 presets",
+  "bpmValue": "{bpm} BPM",
+  "@bpmValue": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "major": "{note} Major",
+  "@major": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "temperamentEqual": "Temperamento Igualitario / Temperament Igual",
+  "temperamentJust": "Entonación Justa / Entonació Justa",
+  "temperamentPythagorean": "Afinación Pitagórica / Pitagòrica",
+  "importDriveLink": "Importar desde enlace de Google Drive",
+  "cancel": "Cancelar",
+  "import": "Importar",
+  "pasteDriveLink": "Pega aquí el enlace compartido del PDF",
+  "driveError": "No se pudo extraer el ID del archivo de Drive",
+  "pdfError": "Error al cargar PDF: {error}",
+  "@pdfError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "soundFontError": "No se pudo cargar el SoundFont. Prueba otro .sf2 o revisa CMake 3.22.1 en Android.",
+  "soundFontSuccess": "SoundFont cargado correctamente",
+  "firstLoadSoundFont": "Primero carga un archivo .sf2",
+  "instrumentalSound": "Sonido instrumental (MIDI)",
+  "octave": "octava",
+  "voice": "Voz",
+  "connectedDevice": "Dispositivo conectado",
+  "connectionQuality": "Calidad de conexión",
+  "practiceTime": "Tiempo de práctica",
+  "accuracy": "Precisión",
+  "streak": "Racha",
+  "days": "días",
+  "today": "Hoy",
+  "thisWeek": "Esta semana",
+  "thisMonth": "Este mes",
+  "allTime": "Todo el tiempo",
+  "noData": "Sin datos",
+  "save": "Guardar",
+  "delete": "Eliminar",
+  "edit": "Editar",
+  "add": "Añadir",
+  "remove": "Eliminar",
+  "clear": "Limpiar",
+  "close": "Cerrar",
+  "ok": "OK",
+  "yes": "Sí",
+  "no": "No",
+  "retry": "Reintentar",
+  "help": "Ayuda",
+  "info": "Información",
+  "warning": "Advertencia",
+  "error": "Error",
+  "success": "Éxito"
 }

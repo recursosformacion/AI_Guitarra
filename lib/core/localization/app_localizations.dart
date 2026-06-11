@@ -134,6 +134,30 @@ abstract class AppLocalizations {
   /// **'Biblioteca'**
   String get navLibrary;
 
+  /// No description provided for @navMetronome.
+  ///
+  /// In es, this message translates to:
+  /// **'Metrónomo'**
+  String get navMetronome;
+
+  /// No description provided for @navTraining.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenamiento'**
+  String get navTraining;
+
+  /// No description provided for @navPitchPipe.
+  ///
+  /// In es, this message translates to:
+  /// **'Diapasón'**
+  String get navPitchPipe;
+
+  /// No description provided for @navScore.
+  ///
+  /// In es, this message translates to:
+  /// **'Partituras'**
+  String get navScore;
+
   /// No description provided for @statusConnected.
   ///
   /// In es, this message translates to:
@@ -169,6 +193,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'SOSTENIDO'**
   String get statusSharp;
+
+  /// No description provided for @statusInactive.
+  ///
+  /// In es, this message translates to:
+  /// **'Afinador inactivo'**
+  String get statusInactive;
+
+  /// No description provided for @statusNoPermission.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin permiso de micrófono'**
+  String get statusNoPermission;
+
+  /// No description provided for @statusListening.
+  ///
+  /// In es, this message translates to:
+  /// **'Escuchando nota...'**
+  String get statusListening;
+
+  /// No description provided for @allowPermission.
+  ///
+  /// In es, this message translates to:
+  /// **'Permitir / Permetre'**
+  String get allowPermission;
 
   /// No description provided for @controlHz.
   ///
@@ -325,6 +373,546 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Latencia del Sistema'**
   String get settingsLatency;
+
+  /// No description provided for @settingsAudioEngine.
+  ///
+  /// In es, this message translates to:
+  /// **'Motor de audio global'**
+  String get settingsAudioEngine;
+
+  /// No description provided for @settingsSoundFont.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargar .sf2'**
+  String get settingsSoundFont;
+
+  /// No description provided for @settingsMidiProgram.
+  ///
+  /// In es, this message translates to:
+  /// **'Instrumento MIDI'**
+  String get settingsMidiProgram;
+
+  /// No description provided for @metronomeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Metrónomo'**
+  String get metronomeTitle;
+
+  /// No description provided for @metronomeBpm.
+  ///
+  /// In es, this message translates to:
+  /// **'BPM'**
+  String get metronomeBpm;
+
+  /// No description provided for @metronomeTempo.
+  ///
+  /// In es, this message translates to:
+  /// **'Tempo'**
+  String get metronomeTempo;
+
+  /// No description provided for @metronomeStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Iniciar'**
+  String get metronomeStart;
+
+  /// No description provided for @metronomeStop.
+  ///
+  /// In es, this message translates to:
+  /// **'Detener'**
+  String get metronomeStop;
+
+  /// No description provided for @metronomeSound.
+  ///
+  /// In es, this message translates to:
+  /// **'Sonido'**
+  String get metronomeSound;
+
+  /// No description provided for @metronomeScreenFlash.
+  ///
+  /// In es, this message translates to:
+  /// **'Destello de pantalla'**
+  String get metronomeScreenFlash;
+
+  /// No description provided for @metronomeFlashLed.
+  ///
+  /// In es, this message translates to:
+  /// **'Destello de flash'**
+  String get metronomeFlashLed;
+
+  /// No description provided for @trainingTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenamiento'**
+  String get trainingTitle;
+
+  /// No description provided for @trainingStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado'**
+  String get trainingStatus;
+
+  /// No description provided for @trainingMatches.
+  ///
+  /// In es, this message translates to:
+  /// **'Aciertos: {matched}/{total}'**
+  String trainingMatches(int matched, int total);
+
+  /// No description provided for @trainingPlayScale.
+  ///
+  /// In es, this message translates to:
+  /// **'Reproducir escala y escuchar'**
+  String get trainingPlayScale;
+
+  /// No description provided for @trainingReset.
+  ///
+  /// In es, this message translates to:
+  /// **'Reset'**
+  String get trainingReset;
+
+  /// No description provided for @trainingListeningTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo de escucha: {seconds}s'**
+  String trainingListeningTime(int seconds);
+
+  /// No description provided for @trainingDetected.
+  ///
+  /// In es, this message translates to:
+  /// **'Detectado: {note} ({frequency} Hz)'**
+  String trainingDetected(String note, String frequency);
+
+  /// No description provided for @trainingCompared.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparadas: {compared}/{total}'**
+  String trainingCompared(int compared, int total);
+
+  /// No description provided for @targetString.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuerda objetivo'**
+  String get targetString;
+
+  /// No description provided for @targetFrequency.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo: {hz} Hz'**
+  String targetFrequency(String hz);
+
+  /// No description provided for @tuningHintTuned.
+  ///
+  /// In es, this message translates to:
+  /// **'Afinada'**
+  String get tuningHintTuned;
+
+  /// No description provided for @tuningHintTighten.
+  ///
+  /// In es, this message translates to:
+  /// **'Subir tensión (apretar clavija)'**
+  String get tuningHintTighten;
+
+  /// No description provided for @tuningHintLoosen.
+  ///
+  /// In es, this message translates to:
+  /// **'Bajar tensión (aflojar clavija)'**
+  String get tuningHintLoosen;
+
+  /// No description provided for @tuningHintNoMatch.
+  ///
+  /// In es, this message translates to:
+  /// **'No coincide con cuerda estándar'**
+  String get tuningHintNoMatch;
+
+  /// No description provided for @tuningHintListen.
+  ///
+  /// In es, this message translates to:
+  /// **'Escucha una cuerda al aire'**
+  String get tuningHintListen;
+
+  /// No description provided for @instrumentPiano.
+  ///
+  /// In es, this message translates to:
+  /// **'Piano'**
+  String get instrumentPiano;
+
+  /// No description provided for @instrumentOrgan.
+  ///
+  /// In es, this message translates to:
+  /// **'Órgano'**
+  String get instrumentOrgan;
+
+  /// No description provided for @instrumentGuitarNylon.
+  ///
+  /// In es, this message translates to:
+  /// **'Guitarra (nylon)'**
+  String get instrumentGuitarNylon;
+
+  /// No description provided for @instrumentGuitarSteel.
+  ///
+  /// In es, this message translates to:
+  /// **'Guitarra (steel)'**
+  String get instrumentGuitarSteel;
+
+  /// No description provided for @audioSynth.
+  ///
+  /// In es, this message translates to:
+  /// **'Synth'**
+  String get audioSynth;
+
+  /// No description provided for @audioMidi.
+  ///
+  /// In es, this message translates to:
+  /// **'MIDI'**
+  String get audioMidi;
+
+  /// No description provided for @loading.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando...'**
+  String get loading;
+
+  /// No description provided for @none.
+  ///
+  /// In es, this message translates to:
+  /// **'ninguno'**
+  String get none;
+
+  /// No description provided for @soundFontLoaded.
+  ///
+  /// In es, this message translates to:
+  /// **'SoundFont: {name}'**
+  String soundFontLoaded(String name);
+
+  /// No description provided for @soundFontNone.
+  ///
+  /// In es, this message translates to:
+  /// **'SoundFont: ninguno'**
+  String get soundFontNone;
+
+  /// No description provided for @semitones.
+  ///
+  /// In es, this message translates to:
+  /// **'SEMITONOS / SEMITONS'**
+  String get semitones;
+
+  /// No description provided for @measure.
+  ///
+  /// In es, this message translates to:
+  /// **'Compás: {current} / {total}'**
+  String measure(int current, int total);
+
+  /// No description provided for @play.
+  ///
+  /// In es, this message translates to:
+  /// **'Tocar / Repr.'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausar'**
+  String get pause;
+
+  /// No description provided for @source.
+  ///
+  /// In es, this message translates to:
+  /// **'Origen: {label}'**
+  String source(String label);
+
+  /// No description provided for @quickAccessMetronome.
+  ///
+  /// In es, this message translates to:
+  /// **'Metrònom / Metr.'**
+  String get quickAccessMetronome;
+
+  /// No description provided for @quickAccessTraining.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenamiento'**
+  String get quickAccessTraining;
+
+  /// No description provided for @quickAccessLibrary.
+  ///
+  /// In es, this message translates to:
+  /// **'Biblioteca'**
+  String get quickAccessLibrary;
+
+  /// No description provided for @scales.
+  ///
+  /// In es, this message translates to:
+  /// **'Escalas'**
+  String get scales;
+
+  /// No description provided for @presets.
+  ///
+  /// In es, this message translates to:
+  /// **'48 presets'**
+  String get presets;
+
+  /// No description provided for @bpmValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{bpm} BPM'**
+  String bpmValue(int bpm);
+
+  /// No description provided for @major.
+  ///
+  /// In es, this message translates to:
+  /// **'{note} Major'**
+  String major(String note);
+
+  /// No description provided for @temperamentEqual.
+  ///
+  /// In es, this message translates to:
+  /// **'Temperamento Igualitario / Temperament Igual'**
+  String get temperamentEqual;
+
+  /// No description provided for @temperamentJust.
+  ///
+  /// In es, this message translates to:
+  /// **'Entonación Justa / Entonació Justa'**
+  String get temperamentJust;
+
+  /// No description provided for @temperamentPythagorean.
+  ///
+  /// In es, this message translates to:
+  /// **'Afinación Pitagórica / Pitagòrica'**
+  String get temperamentPythagorean;
+
+  /// No description provided for @importDriveLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Importar desde enlace de Google Drive'**
+  String get importDriveLink;
+
+  /// No description provided for @cancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @import.
+  ///
+  /// In es, this message translates to:
+  /// **'Importar'**
+  String get import;
+
+  /// No description provided for @pasteDriveLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Pega aquí el enlace compartido del PDF'**
+  String get pasteDriveLink;
+
+  /// No description provided for @driveError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo extraer el ID del archivo de Drive'**
+  String get driveError;
+
+  /// No description provided for @pdfError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error al cargar PDF: {error}'**
+  String pdfError(String error);
+
+  /// No description provided for @soundFontError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar el SoundFont. Prueba otro .sf2 o revisa CMake 3.22.1 en Android.'**
+  String get soundFontError;
+
+  /// No description provided for @soundFontSuccess.
+  ///
+  /// In es, this message translates to:
+  /// **'SoundFont cargado correctamente'**
+  String get soundFontSuccess;
+
+  /// No description provided for @firstLoadSoundFont.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero carga un archivo .sf2'**
+  String get firstLoadSoundFont;
+
+  /// No description provided for @instrumentalSound.
+  ///
+  /// In es, this message translates to:
+  /// **'Sonido instrumental (MIDI)'**
+  String get instrumentalSound;
+
+  /// No description provided for @octave.
+  ///
+  /// In es, this message translates to:
+  /// **'octava'**
+  String get octave;
+
+  /// No description provided for @voice.
+  ///
+  /// In es, this message translates to:
+  /// **'Voz'**
+  String get voice;
+
+  /// No description provided for @connectedDevice.
+  ///
+  /// In es, this message translates to:
+  /// **'Dispositivo conectado'**
+  String get connectedDevice;
+
+  /// No description provided for @connectionQuality.
+  ///
+  /// In es, this message translates to:
+  /// **'Calidad de conexión'**
+  String get connectionQuality;
+
+  /// No description provided for @practiceTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo de práctica'**
+  String get practiceTime;
+
+  /// No description provided for @accuracy.
+  ///
+  /// In es, this message translates to:
+  /// **'Precisión'**
+  String get accuracy;
+
+  /// No description provided for @streak.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha'**
+  String get streak;
+
+  /// No description provided for @days.
+  ///
+  /// In es, this message translates to:
+  /// **'días'**
+  String get days;
+
+  /// No description provided for @today.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get today;
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta semana'**
+  String get thisWeek;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes'**
+  String get thisMonth;
+
+  /// No description provided for @allTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo el tiempo'**
+  String get allTime;
+
+  /// No description provided for @noData.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin datos'**
+  String get noData;
+
+  /// No description provided for @save.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar'**
+  String get delete;
+
+  /// No description provided for @edit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get edit;
+
+  /// No description provided for @add.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir'**
+  String get add;
+
+  /// No description provided for @remove.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar'**
+  String get remove;
+
+  /// No description provided for @clear.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpiar'**
+  String get clear;
+
+  /// No description provided for @close.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar'**
+  String get close;
+
+  /// No description provided for @ok.
+  ///
+  /// In es, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @yes.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In es, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @retry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get retry;
+
+  /// No description provided for @help.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayuda'**
+  String get help;
+
+  /// No description provided for @info.
+  ///
+  /// In es, this message translates to:
+  /// **'Información'**
+  String get info;
+
+  /// No description provided for @warning.
+  ///
+  /// In es, this message translates to:
+  /// **'Advertencia'**
+  String get warning;
+
+  /// No description provided for @error.
+  ///
+  /// In es, this message translates to:
+  /// **'Error'**
+  String get error;
+
+  /// No description provided for @success.
+  ///
+  /// In es, this message translates to:
+  /// **'Éxito'**
+  String get success;
 }
 
 class _AppLocalizationsDelegate
